@@ -1,0 +1,19 @@
+name: ds_project
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - cudatoolkit=11.2
+  - cudnn=8.1.0
+  - pip
+  - pip:
+      - tensorflow==2.10.1
+      - numpy<2
+      - scikit-learn
+      - matplotlib
+      - seaborn
+      - pandas
+      - pillow
+      - jupyter
+      - ipykernel
+      - python-pptx

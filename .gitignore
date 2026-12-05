@@ -1,0 +1,13 @@
+# Dataset (too large for Git; see README.md for download link)
+data/
+
+# Python / Jupyter temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.vscode/

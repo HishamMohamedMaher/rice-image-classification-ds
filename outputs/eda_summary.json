@@ -1,0 +1,51 @@
+{
+  "raw_total": 75000,
+  "raw_counts": {
+    "Arborio": 15000,
+    "Basmati": 15000,
+    "Ipsala": 15000,
+    "Jasmine": 15000,
+    "Karacadag": 15000
+  },
+  "selected_total": 15000,
+  "samples_per_class": 3000,
+  "classes": [
+    "Arborio",
+    "Basmati",
+    "Ipsala",
+    "Jasmine",
+    "Karacadag"
+  ],
+  "resolutions": [
+    [
+      250,
+      250
+    ]
+  ],
+  "color_modes": [
+    "RGB"
+  ],
+  "split_counts": {
+    "train": {
+      "Arborio": 2100,
+      "Basmati": 2100,
+      "Ipsala": 2100,
+      "Jasmine": 2100,
+      "Karacadag": 2100
+    },
+    "val": {
+      "Arborio": 450,
+      "Basmati": 450,
+      "Ipsala": 450,
+      "Jasmine": 450,
+      "Karacadag": 450
+    },
+    "test": {
+      "Arborio": 450,
+      "Basmati": 450,
+      "Ipsala": 450,
+      "Jasmine": 450,
+      "Karacadag": 450
+    }
+  }
+}

@@ -1,0 +1,5 @@
+Model,Params,Epochs,Test Loss,Test Accuracy (%),Macro F1 (%)
+From-Scratch CNN (Baseline),3706181,8,1.6219,74.09,68.09
+From-Scratch CNN (Modified),4288325,15,0.0755,98.71,98.71
+MobileNetV2 (Stage 1: Frozen),2587205,8,0.0401,98.8,98.8
+MobileNetV2 (Stage 2: Fine-Tuned),2587205,6,0.0172,99.42,99.42
