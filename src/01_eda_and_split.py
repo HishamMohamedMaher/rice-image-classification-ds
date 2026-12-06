@@ -46,8 +46,8 @@ def main():
         all_selected_paths.extend(chosen)
         all_selected_labels.extend([cls] * len(chosen))
 
-        # Inspect resolution & color mode of first 20 images per class
-        for p in chosen[:20]:
+        # Inspect resolution & color mode of all selected images in this class
+        for p in chosen:
             with Image.open(p) as im:
                 resolutions.add(im.size)
                 modes.add(im.mode)

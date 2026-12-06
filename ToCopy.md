@@ -44,16 +44,36 @@ $env:PATH = "$envPath;$envPath\Library\bin;$envPath\Scripts;$env:PATH"
 
 ---
 
-## طريقة تشغيل السكربتات أو الـ Notebook
-من داخل مجلد `DS_Project`:
+## طريقة التشغيل (اختار حالة من الاتنين)
+
+> **ملاحظة مهمة قبل التشغيل في PowerShell:**
+> السطرين الأولانيين (`$envPath` و `$env:PATH`) بيوصلوا نافذة PowerShell الحالية ببيئة `ds_project` وملفات كارت الشاشة (`Library\bin`) — بيتكتبوا **مرة واحدة فقط** في كل نافذة PowerShell تفتحها.
+> لو عاوز تشغّل من **VS Code** مباشرةً بعد كده بدون ما تكتبهم، نفّذ الأمر ده **مرة واحدة فقط**:
+> ```powershell
+> & "$env:USERPROFILE\miniconda3\Scripts\conda.exe" init powershell
+> ```
+> وبعدها اقفل VS Code وافتحه تاني، واختار `ds_project` من تحت على اليمين (لملفات `.py`) أو `Python (ds_project GPU)` من فوق على اليمين (للنوتبوك).
+
+---
+
+### الخيار (أ): تشغيل سريع — Load للموديلات والنتائج السابقة (10 ثواني)
+استخدمه لو عاوز تفتح النوتبوك وتشوف التقييم والرسومات فوراً من غير ما تعيد التدريب:
 ```powershell
 $envPath = "$env:USERPROFILE\miniconda3\envs\ds_project"
 $env:PATH = "$envPath;$envPath\Library\bin;$envPath\Scripts;$env:PATH"
 
-# لتشغيل الـ Jupyter Notebook:
-& "$envPath\Scripts\jupyter.exe" notebook src\Rice_Classification_Project.ipynb
+& "$envPath\python.exe" -m jupyter notebook src\Rice_Classification_Project.ipynb
+```
+*(أو افتح `src\Rice_Classification_Project.ipynb` جوه VS Code واختار Kernel: `Python (ds_project GPU)` ودوس Run All).*
 
-# أو لتشغيل ملفات البايثون بالترتيب:
+---
+
+### الخيار (ب): إعادة التدريب من الصفر — Train from Scratch (~6 إلى 7 دقائق)
+استخدمه لو عاوز تدرب الموديلات الـ 4 من البداية على كارت الشاشة عندك (هيعيد حفظ الموديلات في `models/` والرسومات في `outputs/` تلقائياً):
+```powershell
+$envPath = "$env:USERPROFILE\miniconda3\envs\ds_project"
+$env:PATH = "$envPath;$envPath\Library\bin;$envPath\Scripts;$env:PATH"
+
 & "$envPath\python.exe" src\01_eda_and_split.py
 & "$envPath\python.exe" src\02_train_from_scratch.py
 & "$envPath\python.exe" src\03_train_pretrained.py

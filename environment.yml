@@ -1,6 +1,7 @@
 name: ds_project
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
   - python=3.10
   - cudatoolkit=11.2
